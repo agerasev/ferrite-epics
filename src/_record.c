@@ -119,7 +119,7 @@ long fer_epics_record_process(dbCommon *rec) {
             recGblSetSevr(rec, NO_ALARM, NO_ALARM);
             return 0;
         case FER_VAR_STATUS_ERROR:
-            recGblSetSevrMsg(rec, COMM_ALARM, INVALID_ALARM, dpvt->process.message);
+            recGblSetSevrMsg(rec, COMM_ALARM, INVALID_ALARM, "%s", dpvt->process.message);
             return 1;
         }
         fer_epics_unreachable();
